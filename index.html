@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viaja Conmigo | Agencia de Viajes Tecnológica</title>
+    <style>
+        /* ==========================================================================
+           1. VARIABLES DE DISEÑO Y CONFIGURACIÓN BASE (CSS)
+           ========================================================================== */
+        :root {
+            --negro-profundo: #0a0a0a;
+            --negro-tarjeta: #141414;
+            --vinotinto: #6b0f1a;
+            --vinotinto-brillante: #b3192e;
+            --oro: #d4af37;
+            --oro-brillante: #f3e5ab;
+            --blanco: #ffffff;
+            --gris-texto: #b3b3b3;
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transicion: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--negro-profundo);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-transform: none;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        /* Componente de Títulos Globales */
+        .seccion-titulo {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--blanco);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--vinotinto), var(--oro));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==========================================================================
+           2. ENCABEZADO Y NAVEGACIÓN
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--blanco), var(--oro));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            color: var(--vinotinto-brillante);
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transicion);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--oro);
+        }
+
+        /* Efecto de línea inferior al pasar el cursor */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--oro);
+            transition: var(--transicion);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           3. SECCIÓN HERO (PRINCIPAL)
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            /* Degradado tecnológico simulando profundidad */
+            background: radial-gradient(circle at center, rgba(107, 15, 26, 0.2) 0%, var(--negro-profundo) 70%),
+                        linear-gradient(135deg, #020202 0%, #1a1a1a 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--oro), var(--oro-brillante));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 0.8rem 2.5rem;
+            background: linear-gradient(135deg, var(--vinotinto) 0%, rgba(15, 2, 4, 1) 100%);
+            color: var(--blanco);
+            border: 1px solid var(--oro);
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: 0 4px 15px rgba(107, 15, 26, 0.4);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, var(--vinotinto-brillante) 0%, var(--vinotinto) 100%);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ==========================================================================
+           4. SECCIÓN SERVICIOS (TARJETAS)
+           ========================================================================== */
+        .servicios {
+            padding: 8rem 5% 5rem;
+            background-color: var(--negro-profundo);
+        }
+
+        .servicios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .servicio-card {
+            background: var(--negro-tarjeta);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-top: 3px solid var(--vinotinto);
+            padding: 3rem 2rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: var(--transicion);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--oro);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(180deg, var(--negro-tarjeta) 0%, rgba(107, 15, 26, 0.05) 100%);
+        }
+
+        .servicio-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--oro);
+        }
+
+        .servicio-card p {
+            color: var(--gris-texto);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. SECCIÓN PLANES
+           ========================================================================== */
+        .planes {
+            padding: 5rem 5%;
+            background: linear-gradient(180deg, var(--negro-profundo) 0%, #111 100%);
+        }
+
+        .planes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            background: var(--negro-tarjeta);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transicion);
+        }
+
+        /* Destacado del plan Premium (Efecto Tecnológico) */
+        .plan-card.destacado {
+            border: 1px solid var(--oro);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+            transform: scale(1.03);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--vinotinto), var(--vinotinto-brillante));
+            color: var(--blanco);
+            padding: 0.3rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--oro);
+        }
+
+        .plan-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .plan-precio {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--oro);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-precio span {
+            font-size: 1rem;
+            color: var(--gris-texto);
+        }
+
+        .plan-caracteristicas {
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .plan-caracteristicas li {
+            margin-bottom: 0.8rem;
+            color: var(--gris-texto);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-caracteristicas li::before {
+            content: "✓";
+            color: var(--oro);
+            font-weight: bold;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--blanco);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicion);
+        }
+
+        .plan-btn:hover {
+            background: var(--oro);
+            color: var(--negro-profundo);
+            border-color: var(--oro);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .destacado .plan-btn {
+            background: linear-gradient(90deg, var(--vinotinto), var(--vinotinto-brillante));
+            border: none;
+        }
+
+        .destacado .plan-btn:hover {
+            background: linear-gradient(90deg, var(--vinotinto-brillante), var(--vinotinto));
+            color: var(--blanco);
+        }
+
+        /* ==========================================================================
+           6. SECCIÓN CONTACTO / FORMULARIO
+           ========================================================================== */
+        .contacto {
+            padding: 5rem 5% 8rem;
+            background-color: var(--negro-profundo);
+        }
+
+        .contacto-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--negro-tarjeta);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .form-grupo {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--oro);
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            color: var(--blanco);
+            font-size: 1rem;
+            transition: var(--transicion);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--oro);
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Estilo para el elemento select */
+        select.form-control option {
+            background-color: var(--negro-tarjeta);
+            color: var(--blanco);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--vinotinto), rgba(15, 2, 4, 1));
+            border: 1px solid var(--oro);
+            color: var(--blanco);
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transicion);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(90deg, var(--vinotinto-brillante), var(--vinotinto));
+            box-shadow: 0 5px 20px rgba(179, 25, 46, 0.4);
+        }
+
+        /* Contenedor del mensaje de respuesta dinámica */
+        .mensaje-respuesta {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 500;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .mensaje-exito {
+            background-color: rgba(20, 100, 40, 0.2);
+            border: 1px solid #146428;
+            color: #52c41a;
+        }
+
+        /* ==========================================================================
+           7. PIE DE PÁGINA (FOOTER)
+           ========================================================================== */
+        .footer {
+            background-color: #050505;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--oro);
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col li {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. ANIMACIONES Y MEDIA QUERIES (RESPONSIVE)
+           ========================================================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Ajustes para Tablets y Móviles */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1.2rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .seccion-titulo {
+                font-size: 2rem;
+            }
+
+            .plan-card.destacado {
+                transform: scale(1); /* Evitamos problemas de desborde en móvil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Viaja <span>Conmigo</span></a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#planes" class="nav-link">Planes</a></li>
+                <li><a href="#contacto" class="nav-link">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1 class="hero-title">Viaja conmigo y descubre lo que hay <span>ahí afuera</span></h1>
+        <a href="#contacto"><button class="hero-btn">Iniciar Experiencia</button></a>
+    </main>
+
+    <section id="servicios" class="servicios">
+        <h2 class="seccion-titulo">Nuestros Servicios</h2>
+        <div class="servicios-container">
+            <article class="servicio-card">
+                <h3>Membresías Globales</h3>
+                <p>Acceso exclusivo a la red global de hubs, salas VIP en aeropuertos y créditos de viaje inteligentes renovables mensualmente.</p>
+            </article>
+            <article class="servicio-card">
+                <h3>Destinos Exóticos</h3>
+                <p>Algoritmos de rutas optimizadas para descubrir parajes ocultos, de alta tecnología o inmersos en la naturaleza más pura.</p>
+            </article>
+            <article class="servicio-card">
+                <h3>Clases Grupales</h3>
+                <p>Inmersiones culturales previas al viaje. Aprende idiomas, fotografía digital de paisajes y logística de supervivencia urbana.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="planes" class="planes">
+        <h2 class="seccion-titulo">Membresías Ecosistema</h2>
+        <div class="planes-container">
+            
+            <div class="plan-card">
+                <div>
+                    <h3>Esencial</h3>
+                    <div class="plan-precio">$149 <span>/ mes</span></div>
+                    <ul class="plan-caracteristicas">
+                        <li>Acceso a 15 destinos nacionales</li>
+                        <li>Soporte digital 24/7</li>
+                        <li>Seguro de viaje básico</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="seleccionarPlan('Esencial')">Adquirir Plan</button>
+            </div>
+
+            <div class="plan-card destacado">
+                <div class="plan-badge">Más Elegido</div>
+                <div>
+                    <h3>Quantum Premium</h3>
+                    <div class="plan-precio">$299 <span>/ mes</span></div>
+                    <ul class="plan-caracteristicas">
+                        <li>Destinos globales ilimitados</li>
+                        <li>Hospedaje Smart certificado</li>
+                        <li>Clases grupales incluidas</li>
+                        <li>Asesor de IA dedicado 24/7</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="seleccionarPlan('Quantum Premium')">Adquirir Plan</button>
+            </div>
+
+            <div class="plan-card">
+                <div>
+                    <h3>Synergy Familiar</h3>
+                    <div class="plan-precio">$449 <span>/ mes</span></div>
+                    <ul class="plan-caracteristicas">
+                        <li>Cobertura hasta 4 integrantes</li>
+                        <li>Rutas e itinerarios grupales</li>
+                        <li>Multi-disponibilidad de fechas</li>
+                        <li>Seguro médico de cobertura total</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="seleccionarPlan('Synergy Familiar')">Adquirir Plan</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <h2 class="seccion-titulo">Solicitar Información</h2>
+        <div class="contacto-wrapper">
+            <form id="formReserva" onsubmit="procesarFormulario(event)">
+                
+                <div class="form-grupo">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" class="form-control" placeholder="ejemplo@tecnologia.com">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="plan">Plan de Interés</label>
+                    <select id="plan" class="form-control">
+                        <option value="">-- Selecciona un plan --</option>
+                        <option value="Esencial">Esencial (Básico)</option>
+                        <option value="Quantum Premium">Quantum Premium (Destacado)</option>
+                        <option value="Synergy Familiar">Synergy Familiar</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnEnviar">Enviar Solicitud de Reserva</button>
+            </form>
+
+            <div id="mensajeExito" class="mensaje-respuesta mensaje-exito"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Viaja Conmigo</h4>
+                <p>Rediseñando la infraestructura del turismo global mediante tecnología y experiencias de inmersión.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto Global</h4>
+                <p>📍 Centro de Operaciones LATAM</p>
+                <p>📞 +57 (608) 555-0192</p>
+                <p>✉️ operaciones@viajaconmigo.io</p>
+            </div>
+            <div class="footer-col">
+                <h4>Disponibilidad</h4>
+                <p>Soporte de Red: 24h / 365d</p>
+                <p>Atención Presencial: Lun - Vie (8:00 AM - 6:00 PM)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Viaja Conmigo Corp. Todos los derechos reservados. Diseñado bajo estándares web modernos.
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Función encargada de interceptar el submit del formulario y validarlo.
+         * @param {Event} event - Evento nativo del formulario
+         */
+        function procesarFormulario(event) {
+            // Detiene la recarga por defecto de la página web al enviar un formulario
+            event.preventDefault();
+
+            // Captura de los nodos de entrada de datos
+            const nombreInput = document.getElementById('nombre');
+            const correoInput = document.getElementById('correo');
+            const planSelect = document.getElementById('plan');
+            const mensajeDiv = document.getElementById('mensajeExito');
+
+            // Limpieza de espacios en blanco al inicio/final para evitar falsas validaciones
+            const nombre = nombreInput.value.trim();
+            const correo = correoInput.value.trim();
+            const plan = planSelect.value;
+
+            // VALIDACIÓN: Se verifica que Nombre y Correo no se encuentren vacíos
+            if (nombre === "" || correo === "") {
+                alert("Error en el sistema: Por favor introduce tu nombre y correo electrónico antes de continuar.");
+                return; // Corta la ejecución de la función
+            }
+
+            // LÓGICA DE ÉXITO: Renderizado en pantalla del mensaje dinámico solicitado
+            let textoRespuesta = `Solicitud enviada correctamente. Un asesor se comunicará contigo.`;
+            
+            // Añadido opcional de experiencia de usuario: Confirmación personalizada si seleccionó plan
+            if (plan !== "") {
+                textoRespuesta = `¡Excelente elección! Solicitud enviada correctamente para el plan ${plan}. Un asesor se comunicará contigo en breve.`;
+            }
+
+            // Manipulación del DOM para mostrar el mensaje de confirmación
+            mensajeDiv.innerText = textoRespuesta;
+            mensajeDiv.style.display = "block";
+
+            // Reseteo limpio del formulario de cara al usuario
+            document.getElementById('formReserva').reset();
+        }
+
+        /**
+         * Función auxiliar interactiva: Selecciona automáticamente el plan en el formulario
+         * si el usuario hace clic directamente en el botón de la sección "Planes".
+         * @param {string} nombrePlan 
+         */
+        function seleccionarPlan(nombrePlan) {
+            const selectElement = document.getElementById('plan');
+            selectElement.value = nombrePlan;
+            
+            // Hace un scroll suave hacia el formulario para mejorar la navegación
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
